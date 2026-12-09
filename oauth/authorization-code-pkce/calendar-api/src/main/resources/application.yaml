@@ -1,0 +1,15 @@
+server:
+  port: 8090
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+flow:
+  security:
+    issuer: ${ISSUER_URI:http://localhost:8080/realms/identity-garden}
+    jwk-set-uri: ${JWK_SET_URI:http://localhost:8080/realms/identity-garden/protocol/openid-connect/certs}
+    audience: calendar-api
+    web-origin: http://localhost:8081

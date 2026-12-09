@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Identity Garden Authorization Code with PKCE demonstration">
+    <title>Identity Garden — Authorization Code with PKCE</title>
+</head>
+<body>
+<main class="layout">
+    <header>
+        <p class="eyebrow">Identity Garden runnable flow</p>
+        <h1>Authorization Code with PKCE</h1>
+        <p class="intro">
+            Connect a synthetic calendar and inspect which values travel through each step.
+        </p>
+    </header>
+
+    <section class="actions" aria-labelledby="actions-title">
+        <h2 id="actions-title">Start a flow</h2>
+        <button id="connect" type="button">Connect my calendar</button>
+        <button id="connect-broken" class="secondary" type="button">
+            Try an incorrect verifier
+        </button>
+        <button id="logout" class="logout" type="button" hidden>
+            End session and start again
+        </button>
+    </section>
+
+    <section aria-labelledby="trace-title">
+        <h2 id="trace-title">Protocol trace</h2>
+        <ol id="trace" class="trace" aria-live="polite">
+            <li>No flow started yet.</li>
+        </ol>
+    </section>
+
+    <section aria-labelledby="calendar-title">
+        <h2 id="calendar-title">Synthetic calendar</h2>
+        <div id="calendar" class="calendar empty">Calendar data appears after a successful flow.</div>
+    </section>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

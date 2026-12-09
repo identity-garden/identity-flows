@@ -1,0 +1,106 @@
+{
+  "realm": "identity-garden",
+  "enabled": true,
+  "displayName": "Identity Garden Demo",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "rememberMe": false,
+  "sslRequired": "external",
+  "loginWithEmailAllowed": false,
+  "duplicateEmailsAllowed": false,
+  "requiredActions": [
+    {
+      "alias": "VERIFY_EMAIL",
+      "name": "Verify Email",
+      "providerId": "VERIFY_EMAIL",
+      "enabled": false,
+      "defaultAction": false,
+      "priority": 50
+    },
+    {
+      "alias": "VERIFY_PROFILE",
+      "name": "Verify Profile",
+      "providerId": "VERIFY_PROFILE",
+      "enabled": false,
+      "defaultAction": false,
+      "priority": 90
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "identity-garden-web",
+      "name": "Identity Garden Web",
+      "description": "Public SPA used by the Authorization Code with PKCE demonstration",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "frontchannelLogout": true,
+      "fullScopeAllowed": false,
+      "rootUrl": "http://localhost:8081",
+      "baseUrl": "http://localhost:8081/",
+      "redirectUris": [
+        "http://localhost:8081/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:8081"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:8081/",
+        "access.token.header.type.rfc9068": "true"
+      },
+      "optionalClientScopes": [
+        "calendar.read"
+      ]
+    }
+  ],
+  "clientScopes": [
+    {
+      "name": "calendar.read",
+      "description": "Read synthetic calendar entries from Calendar API",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true",
+        "consent.screen.text": "Read your synthetic Identity Garden calendar"
+      },
+      "protocolMappers": [
+        {
+          "name": "calendar-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "calendar-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "garden-user",
+      "enabled": true,
+      "email": "garden-user@example.invalid",
+      "emailVerified": true,
+      "firstName": "Garden",
+      "lastName": "User",
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "garden-demo-only",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

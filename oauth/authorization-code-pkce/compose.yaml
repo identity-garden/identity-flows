@@ -1,0 +1,33 @@
+services:
+  authorization-server:
+    image: quay.io/keycloak/keycloak:26.7.1
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: local-admin-only
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./keycloak/realm:/opt/keycloak/data/import:ro
+
+  identity-garden-web:
+    build:
+      context: .
+      dockerfile: identity-garden-web/Dockerfile
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      - authorization-server
+      - calendar-api
+
+  calendar-api:
+    build:
+      context: .
+      dockerfile: calendar-api/Dockerfile
+    environment:
+      ISSUER_URI: http://localhost:8080/realms/identity-garden
+      JWK_SET_URI: http://authorization-server:8080/realms/identity-garden/protocol/openid-connect/certs
+    ports:
+      - "127.0.0.1:8090:8090"
+    depends_on:
+      - authorization-server
